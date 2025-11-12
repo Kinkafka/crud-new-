@@ -1,0 +1,255 @@
+<!-- Sidebar -->
+<div id="sidebar" class="fixed left-0 top-0 h-full w-72 gradient-bg text-white z-50 transform -translate-x-full transition-transform duration-300 lg:translate-x-0 shadow-2xl">
+  <div class="p-6">
+    <div class="flex items-center space-x-3 mb-10">
+      <div class="w-14 h-14 bg-white rounded-xl flex items-center justify-center shadow-lg">
+        <i class="fas fa-users text-purple-600 text-2xl"></i>
+      </div>
+      <div>
+        <h1 class="text-2xl font-bold">HR Pro</h1>
+        <p class="text-xs text-purple-200">Management System</p>
+      </div>
+    </div>
+
+    <nav class="space-y-2">
+      <a href="/admin" class="sidebar-item flex items-center space-x-3 p-4 rounded-xl hover:bg-white hover:bg-opacity-10">
+        <i class="fas fa-home text-xl w-6"></i>
+        <span class="font-medium">Dashboard</span>
+      </a>
+      <a href="/admin/karyawan" class="sidebar-item flex items-center space-x-3 p-4 rounded-xl hover:bg-white hover:bg-opacity-10">
+        <i class="fas fa-users text-xl w-6"></i>
+        <span class="font-medium">Karyawan</span>
+      </a>
+      <a href="/admin/presensi" class="sidebar-item flex items-center space-x-3 p-4 rounded-xl hover:bg-white hover:bg-opacity-10">
+        <i class="fas fa-calendar-check text-xl w-6"></i>
+        <span class="font-medium">Presensi</span>
+      </a>
+      <a href="/admin/gaji" class="sidebar-item flex items-center space-x-3 p-4 rounded-xl hover:bg-white hover:bg-opacity-10">
+        <i class="fas fa-money-bill-wave text-xl w-6"></i>
+        <span class="font-medium">Gaji & Tunjangan</span>
+      </a>
+      <a href="/admin/analitik" class="sidebar-item flex items-center space-x-3 p-4 rounded-xl glass-effect">
+        <i class="fas fa-chart-line text-xl w-6"></i>
+        <span class="font-medium">Analitik</span>
+      </a>
+      <a href="/admin/pengaturan" class="sidebar-item flex items-center space-x-3 p-4 rounded-xl hover:bg-white hover:bg-opacity-10">
+        <i class="fas fa-cog text-xl w-6"></i>
+        <span class="font-medium">Pengaturan</span>
+      </a>
+    </nav>
+  </div>
+
+  <div class="absolute bottom-0 left-0 right-0 p-6">
+    <div class="glass-effect rounded-xl p-4">
+      <div class="flex items-center space-x-3">
+        <img src="https://picsum.photos/seed/hruser/48/48" alt="Profile" class="w-12 h-12 rounded-full border-2 border-white">
+        <div>
+          <p class="font-semibold"><%= admin.nama %></p>
+          <p class="text-sm text-purple-200">Admin</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="lg:ml-72 min-h-screen">
+  <!-- Header -->
+  <header class="bg-white shadow-sm sticky top-0 z-40">
+    <div class="flex items-center justify-between px-6 py-4">
+      <div class="flex items-center space-x-4">
+        <button id="menuToggle" class="lg:hidden text-gray-700 hover:text-purple-600 transition-colors">
+          <i class="fas fa-bars text-2xl"></i>
+        </button>
+        <div>
+          <h2 class="text-3xl font-bold text-gray-800">Analitik & Laporan</h2>
+          <p class="text-sm text-gray-500">Analisis data karyawan dan performa perusahaan</p>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-6">
+        <div class="relative">
+          <button class="text-gray-600 hover:text-purple-600 transition-colors relative">
+            <i class="fas fa-bell text-xl"></i>
+            <span class="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full pulse-dot"></span>
+          </button>
+        </div>
+        <div class="relative">
+          <button class="text-gray-600 hover:text-purple-600 transition-colors relative">
+            <i class="fas fa-envelope text-xl"></i>
+            <span class="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full pulse-dot"></span>
+          </button>
+        </div>
+        <a href="/logout" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors flex items-center space-x-2">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="p-6">
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      <div class="bg-white rounded-2xl shadow-lg p-6">
+        <h3 class="text-xl font-bold text-gray-800 mb-4">Distribusi Jabatan</h3>
+        <div class="h-64 flex items-center justify-center bg-gradient-to-r from-purple-50 to-blue-50 rounded-xl">
+          <div class="text-center">
+            <i class="fas fa-chart-pie text-6xl text-purple-300 mb-4"></i>
+            <p class="text-gray-500">Chart akan ditampilkan di sini</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-lg p-6">
+        <h3 class="text-xl font-bold text-gray-800 mb-4">Tren Kehadiran</h3>
+        <div class="h-64 flex items-center justify-center bg-gradient-to-r from-green-50 to-teal-50 rounded-xl">
+          <div class="text-center">
+            <i class="fas fa-chart-line text-6xl text-green-300 mb-4"></i>
+            <p class="text-gray-500">Chart akan ditampilkan di sini</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analytics Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+      <div class="bg-white rounded-2xl shadow-lg p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+            <i class="fas fa-users text-blue-600 text-xl"></i>
+          </div>
+          <span class="text-sm font-semibold text-blue-600 bg-blue-100 px-3 py-1 rounded-full">+12%</span>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-800 mb-1">Rata-rata Usia</h3>
+        <p class="text-gray-600">32 tahun</p>
+        <div class="mt-4 w-full bg-gray-200 rounded-full h-2">
+          <div class="bg-blue-600 h-2 rounded-full" style="width: 65%"></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-lg p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+            <i class="fas fa-clock text-green-600 text-xl"></i>
+          </div>
+          <span class="text-sm font-semibold text-green-600 bg-green-100 px-3 py-1 rounded-full">95%</span>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-800 mb-1">Tingkat Kehadiran</h3>
+        <p class="text-gray-600">Bulan Ini</p>
+        <div class="mt-4 w-full bg-gray-200 rounded-full h-2">
+          <div class="bg-green-600 h-2 rounded-full" style="width: 95%"></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-lg p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center">
+            <i class="fas fa-star text-orange-600 text-xl"></i>
+          </div>
+          <span class="text-sm font-semibold text-orange-600 bg-orange-100 px-3 py-1 rounded-full">4.2</span>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-800 mb-1">Rata-rata Rating</h3>
+        <p class="text-gray-600">Kinerja Karyawan</p>
+        <div class="mt-4 w-full bg-gray-200 rounded-full h-2">
+          <div class="bg-orange-600 h-2 rounded-full" style="width: 84%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reports Section -->
+    <div class="bg-white rounded-2xl shadow-lg p-6">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-xl font-bold text-gray-800">Laporan Terbaru</h3>
+        <button class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors flex items-center space-x-2">
+          <i class="fas fa-plus"></i>
+          <span>Buat Laporan</span>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+              <i class="fas fa-file-pdf text-blue-600"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-gray-800">Laporan Kehadiran Bulan November</h4>
+              <p class="text-sm text-gray-600">Dibuat 2 hari yang lalu</p>
+            </div>
+          </div>
+          <div class="flex space-x-2">
+            <button class="text-gray-600 hover:text-purple-600 p-2">
+              <i class="fas fa-eye"></i>
+            </button>
+            <button class="text-gray-600 hover:text-purple-600 p-2">
+              <i class="fas fa-download"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+              <i class="fas fa-file-excel text-green-600"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-gray-800">Laporan Gaji Bulan November</h4>
+              <p class="text-sm text-gray-600">Dibuat 1 minggu yang lalu</p>
+            </div>
+          </div>
+          <div class="flex space-x-2">
+            <button class="text-gray-600 hover:text-purple-600 p-2">
+              <i class="fas fa-eye"></i>
+            </button>
+            <button class="text-gray-600 hover:text-purple-600 p-2">
+              <i class="fas fa-download"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center">
+              <i class="fas fa-chart-bar text-orange-600"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-gray-800">Analisis Kinerja Tahunan</h4>
+              <p class="text-sm text-gray-600">Dibuat 2 minggu yang lalu</p>
+            </div>
+          </div>
+          <div class="flex space-x-2">
+            <button class="text-gray-600 hover:text-purple-600 p-2">
+              <i class="fas fa-eye"></i>
+            </button>
+            <button class="text-gray-600 hover:text-purple-600 p-2">
+              <i class="fas fa-download"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const sidebar = document.getElementById('sidebar');
+
+  menuToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('-translate-x-full');
+  });
+
+  // Sidebar active state
+  document.querySelectorAll('.sidebar-item').forEach(item => {
+    item.addEventListener('click', function(e) {
+      e.preventDefault();
+      document.querySelectorAll('.sidebar-item').forEach(i => {
+        i.classList.remove('glass-effect');
+      });
+      this.classList.add('glass-effect');
+    });
+  });
+</script>

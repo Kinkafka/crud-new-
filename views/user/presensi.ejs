@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presensi - HR Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .card-gradient {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .stat-card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+            }
+        }
+
+        .checkin-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            transition: all 0.3s ease;
+        }
+
+        .checkin-btn:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .checkout-btn {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            transition: all 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.3);
+        }
+
+        .disabled-btn {
+            background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%);
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Sidebar -->
+    <div id="sidebar" class="fixed left-0 top-0 h-full w-72 gradient-bg text-white z-50 transform -translate-x-full transition-transform duration-300 lg:translate-x-0 shadow-2xl">
+        <div class="p-6">
+            <div class="flex items-center space-x-3 mb-10">
+                <div class="w-14 h-14 bg-white rounded-xl flex items-center justify-center shadow-lg">
+                    <i class="fas fa-user text-purple-600 text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold">HR Pro</h1>
+                    <p class="text-xs text-purple-200">Employee Portal</p>
+                </div>
+            </div>
+
+            <nav class="space-y-2">
+                <a href="/user" class="sidebar-item flex items-center space-x-3 p-4 rounded-xl hover:bg-white hover:bg-opacity-10">
+                    <i class="fas fa-home text-xl w-6"></i>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <a href="/user/presensi" class="sidebar-item flex items-center space-x-3 p-4 rounded-xl glass-effect">
+                    <i class="fas fa-calendar-check text-xl w-6"></i>
+                    <span class="font-medium">Presensi</span>
+                </a>
+                <a href="/user/laporan" class="sidebar-item flex items-center space-x-3 p-4 rounded-xl hover:bg-white hover:bg-opacity-10">
+                    <i class="fas fa-file-contract text-xl w-6"></i>
+                    <span class="font-medium">Laporan Pekerjaan</span>
+                </a>
+                <a href="/user/dokumen" class="sidebar-item flex items-center space-x-3 p-4 rounded-xl hover:bg-white hover:bg-opacity-10">
+                    <i class="fas fa-file-alt text-xl w-6"></i>
+                    <span class="font-medium">Dokumen</span>
+                </a>
+                <a href="/user/pengaturan" class="sidebar-item flex items-center space-x-3 p-4 rounded-xl hover:bg-white hover:bg-opacity-10">
+                    <i class="fas fa-cog text-xl w-6"></i>
+                    <span class="font-medium">Pengaturan</span>
+                </a>
+                <% if (user.role === 'admin') { %>
+                <div class="border-t border-white border-opacity-20 pt-4 mt-4">
+                    <p class="text-xs text-purple-200 mb-2">Admin Panel</p>
+                    <a href="/admin" class="sidebar-item flex items-center space-x-3 p-4 rounded-xl hover:bg-white hover:bg-opacity-10">
+                        <i class="fas fa-users-cog text-xl w-6"></i>
+                        <span class="font-medium">Admin</span>
+                    </a>
+                    <a href="/admin/presensi" class="sidebar-item flex items-center space-x-3 p-4 rounded-xl hover:bg-white hover:bg-opacity-10">
+                        <i class="fas fa-calendar-alt text-xl w-6"></i>
+                        <span class="font-medium">Presensi</span>
+                    </a>
+                    <a href="/admin/gaji" class="sidebar-item flex items-center space-x-3 p-4 rounded-xl hover:bg-white hover:bg-opacity-10">
+                        <i class="fas fa-money-bill-wave text-xl w-6"></i>
+                        <span class="font-medium">Gaji & Tunjangan</span>
+                    </a>
+                    <a href="/admin/analitik" class="sidebar-item flex items-center space-x-3 p-4 rounded-xl hover:bg-white hover:bg-opacity-10">
+                        <i class="fas fa-chart-line text-xl w-6"></i>
+                        <span class="font-medium">Analitik</span>
+                    </a>
+                    <a href="/admin/pengaturan" class="sidebar-item flex items-center space-x-3 p-4 rounded-xl hover:bg-white hover:bg-opacity-10">
+                        <i class="fas fa-cog text-xl w-6"></i>
+                        <span class="font-medium">Pengaturan</span>
+                    </a>
+                </div>
+                <% } %>
+            </nav>
+        </div>
+
+        <div class="absolute bottom-0 left-0 right-0 p-6">
+            <div class="glass-effect rounded-xl p-4">
+                <div class="flex items-center space-x-3">
+                    <img src="https://picsum.photos/seed/<%= user.id %>/48/48" alt="Profile" class="w-12 h-12 rounded-full border-2 border-white">
+                    <div>
+                        <p class="font-semibold"><%= user.nama %></p>
+                        <p class="text-sm text-purple-200">Pegawai</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="lg:ml-72 min-h-screen">
+        <!-- Header -->
+        <header class="bg-white shadow-sm sticky top-0 z-40">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center space-x-4">
+                    <button id="menuToggle" class="lg:hidden text-gray-700 hover:text-purple-600 transition-colors">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800">Presensi Harian</h2>
+                        <p class="text-sm text-gray-500">Kelola presensi Anda dengan mudah</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-6">
+                    <div class="relative">
+                        <button class="text-gray-600 hover:text-purple-600 transition-colors relative">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full pulse-dot"></span>
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <button class="text-gray-600 hover:text-purple-600 transition-colors relative">
+                            <i class="fas fa-envelope text-xl"></i>
+                            <span class="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full pulse-dot"></span>
+                        </button>
+                    </div>
+                    <a href="/logout" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors flex items-center space-x-2">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <main class="p-6">
+            <!-- Today's Attendance Card -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Presensi Hari Ini</h3>
+                    <p class="text-gray-600"><%= new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) %></p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <!-- Check In Card -->
+                    <div class="text-center">
+                        <div class="w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center <%= todayAttendance && todayAttendance.check_in_time ? 'bg-green-100' : 'bg-gray-100' %>">
+                            <i class="fas fa-sign-in-alt text-2xl <%= todayAttendance && todayAttendance.check_in_time ? 'text-green-600' : 'text-gray-400' %>"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-800 mb-1">Check In</h4>
+                        <p class="text-sm text-gray-600 mb-3">
+                            <% if (todayAttendance && todayAttendance.check_in_time) { %>
+                                <%= todayAttendance.check_in_time %>
+                            <% } else { %>
+                                Belum check in
+                            <% } %>
+                        </p>
+                        <button id="checkinBtn"
+                                class="w-full py-3 px-4 rounded-xl font-semibold text-white <%= todayAttendance && todayAttendance.check_in_time ? 'disabled-btn' : 'checkin-btn' %>"
+                                <%= todayAttendance && todayAttendance.check_in_time ? 'disabled' : '' %>>
+                            <i class="fas fa-sign-in-alt mr-2"></i>
+                            Check In
+                        </button>
+                    </div>
+
+                    <!-- Status Card -->
+                    <div class="text-center">
+                        <div class="w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center bg-blue-100">
+                            <i class="fas fa-info-circle text-2xl text-blue-600"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-800 mb-1">Status</h4>
+                        <p class="text-sm text-gray-600 mb-3">
+                            <% if (todayAttendance) { %>
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Hadir</span>
+                            <% } else { %>
+                                <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs font-medium">Belum Hadir</span>
+                            <% } %>
+                        </p>
+                        <div class="text-xs text-gray-500">
+                            Waktu kerja: 08:00 - 17:00
+                        </div>
+                    </div>
+
+                    <!-- Check Out Card -->
+                    <div class="text-center">
+                        <div class="w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center <%= todayAttendance && todayAttendance.check_out_time ? 'bg-orange-100' : 'bg-gray-100' %>">
+                            <i class="fas fa-sign-out-alt text-2xl <%= todayAttendance && todayAttendance.check_out_time ? 'text-orange-600' : 'text-gray-400' %>"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-800 mb-1">Check Out</h4>
+                        <p class="text-sm text-gray-600 mb-3">
+                            <% if (todayAttendance && todayAttendance.check_out_time) { %>
+                                <%= todayAttendance.check_out_time %>
+                            <% } else { %>
+                                Belum check out
+                            <% } %>
+                        </p>
+                        <button id="checkoutBtn"
+                                class="w-full py-3 px-4 rounded-xl font-semibold text-white <%= todayAttendance && todayAttendance.check_out_time ? 'disabled-btn' : (todayAttendance && todayAttendance.check_in_time ? 'checkout-btn' : 'disabled-btn') %>"
+                                <%= todayAttendance && todayAttendance.check_out_time ? 'disabled' : (todayAttendance && todayAttendance.check_in_time ? '' : 'disabled') %>>
+                            <i class="fas fa-sign-out-alt mr-2"></i>
+                            Check Out
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Working Hours Summary -->
+                <% if (todayAttendance && todayAttendance.check_in_time && todayAttendance.check_out_time) { %>
+                <div class="bg-gradient-to-r from-green-50 to-green-100 rounded-xl p-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h4 class="font-semibold text-green-800">Jam Kerja Hari Ini</h4>
+                            <p class="text-sm text-green-600">
+                                <% 
+                                const checkIn = new Date(`1970-01-01T${todayAttendance.check_in_time}Z`);
+                                const checkOut = new Date(`1970-01-01T${todayAttendance.check_out_time}Z`);
+                                const diffMs = checkOut - checkIn;
+                                const diffHrs = Math.floor(diffMs / (1000 * 60 * 60));
+                                const diffMins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+                                %>
+                                <%= diffHrs %> jam <%= diffMins %> menit
+                            </p>
+                        </div>
+                        <i class="fas fa-check-circle text-green-500 text-2xl"></i>
+                    </div>
+                </div>
+                <% } %>
+            </div>
+
+            <!-- Attendance History -->
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-bold text-gray-800">Riwayat Presensi</h3>
+                    <div class="flex items-center space-x-4">
+                        <select class="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <option>Semua</option>
+                            <option>Bulan Ini</option>
+                            <option>Bulan Lalu</option>
+                        </select>
+                        <button class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors flex items-center space-x-2">
+                            <i class="fas fa-download"></i>
+                            <span>Export</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b border-gray-200">
+                                <th class="text-left py-4 px-4 text-sm font-semibold text-gray-700">Tanggal</th>
+                                <th class="text-left py-4 px-4 text-sm font-semibold text-gray-700">Check In</th>
+                                <th class="text-left py-4 px-4 text-sm font-semibold text-gray-700">Check Out</th>
+                                <th class="text-left py-4 px-4 text-sm font-semibold text-gray-700">Status</th>
+                                <th class="text-left py-4 px-4 text-sm font-semibold text-gray-700">Jam Kerja</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% attendanceHistory.forEach(attendance => { %>
+                                <tr class="border-b border-gray-100 hover:bg-purple-50 transition-colors">
+                                    <td class="py-4 px-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                                                <i class="fas fa-calendar text-purple-600"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-semibold text-gray-800"><%= new Date(attendance.date).toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' }) %></p>
+                                                <p class="text-xs text-gray-500"><%= new Date(attendance.date).getFullYear() %></p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <% if (attendance.check_in_time) { %>
+                                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">
+                                                <i class="fas fa-clock mr-1"></i><%= attendance.check_in_time %>
+                                            </span>
+                                        <% } else { %>
+                                            <span class="text-gray-400">-</span>
+                                        <% } %>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <% if (attendance.check_out_time) { %>
+                                            <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm font-medium">
+                                                <i class="fas fa-clock mr-1"></i><%= attendance.check_out_time %>
+                                            </span>
+                                        <% } else { %>
+                                            <span class="text-gray-400">-</span>
+                                        <% } %>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <span class="px-3 py-1 <%= attendance.status === 'present' ? 'bg-green-100 text-green-700' : attendance.status === 'absent' ? 'bg-red-100 text-red-700' : 'bg-yellow-100 text-yellow-700' %> rounded-full text-sm font-medium capitalize">
+                                            <%= attendance.status === 'present' ? 'Hadir' : attendance.status === 'absent' ? 'Tidak Hadir' : attendance.status %>
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <% if (attendance.check_in_time && attendance.check_out_time) { %>
+                                            <%
+                                            const checkIn = new Date(`1970-01-01T${attendance.check_in_time}Z`);
+                                            const checkOut = new Date(`1970-01-01T${attendance.check_out_time}Z`);
+                                            const diffMs = checkOut - checkIn;
+                                            const diffHrs = Math.floor(diffMs / (1000 * 60 * 60));
+                                            const diffMins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+                                            %>
+                                            <span class="font-semibold text-gray-800"><%= diffHrs %>j <%= diffMins %>m</span>
+                                        <% } else { %>
+                                            <span class="text-gray-400">-</span>
+                                        <% } %>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="flex items-center justify-between mt-6">
+                    <p class="text-sm text-gray-500">Menampilkan <%= attendanceHistory.length %> hari terakhir</p>
+                    <div class="flex space-x-2">
+                        <button class="px-3 py-1 border border-gray-300 rounded-lg hover:bg-gray-50">Previous</button>
+                        <button class="px-3 py-1 bg-purple-600 text-white rounded-lg">1</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded-lg hover:bg-gray-50">Next</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+        });
+
+        // Sidebar active state
+        document.querySelectorAll('.sidebar-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                document.querySelectorAll('.sidebar-item').forEach(i => {
+                    i.classList.remove('glass-effect');
+                });
+                this.classList.add('glass-effect');
+            });
+        });
+
+        // Check In/Out functionality
+        const checkinBtn = document.getElementById('checkinBtn');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+
+        if (checkinBtn) {
+            checkinBtn.addEventListener('click', function() {
+                if (confirm('Apakah Anda yakin ingin check in?')) {
+                    fetch('/user/checkin', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert(data.message);
+                            location.reload();
+                        } else {
+                            alert('Error: ' + data.message);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Terjadi kesalahan saat check in');
+                    });
+                }
+            });
+        }
+
+        if (checkoutBtn) {
+            checkoutBtn.addEventListener('click', function() {
+                if (confirm('Apakah Anda yakin ingin check out?')) {
+                    fetch('/user/checkout', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert(data.message);
+                            location.reload();
+                        } else {
+                            alert('Error: ' + data.message);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Terjadi kesalahan saat check out');
+                    });
+                }
+            });
+        }
+
+        // Add click animation to cards
+        document.querySelectorAll('.stat-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
